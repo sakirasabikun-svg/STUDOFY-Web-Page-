@@ -1,0 +1,361 @@
+/* ================= GLOBAL RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f9f9f9;
+    color: #333;
+    min-height: 100vh;
+    padding-top: 70; /* navbar জন্য উপরের ফাঁকা বাদ */
+}
+
+/* ================= NAVBAR ================= */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: #ffb6c1;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 30px;
+}
+
+nav .logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #ff6b95;
+}
+
+nav .nav-buttons a {
+    margin: 0 10px;
+    padding: 8px 16px;
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+    border-radius: 6px;
+    transition: 0.3s ease;
+    background-color: #f085a5;
+}
+
+nav .nav-buttons a:hover,
+nav .nav-buttons a.active {
+    background: #ff4d7a;
+    color: #fff;
+}
+
+/* ================= USER PROFILE BUTTON ================= */
+.user-profile {
+    position: relative;
+    display: inline-block;
+    margin-left: 15px;
+}
+
+.user-profile button#user-btn {
+    background: #ff6b95;
+    color: #fff;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.user-dropdown {
+    display: none;
+    position: absolute;
+    top: 45px;
+    right: 0;
+    background: #fff;
+    color: #333;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    min-width: 200px;
+    z-index: 1001;
+    text-align: center;
+}
+
+.user-dropdown img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 2px solid #ff6b95;
+    margin-bottom: 10px;
+}
+
+.user-dropdown p {
+    margin: 5px 0;
+    font-weight: 500;
+}
+
+.user-dropdown button {
+    margin-top: 10px;
+    width: 100%;
+    padding: 8px 12px;
+    border: none;
+    background: #ff6b95;
+    color: #fff;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.user-profile.active .user-dropdown {
+    display: block;
+}
+
+/* ================= HERO SECTION ================= */
+.hero {
+    margin: 0;
+    text-align: center;
+    padding: 120px 20px 60px; /* উপরের ফাঁকা কমিয়ে ঠিক করা */
+    background: #ffe5f0;
+}
+
+.hero h1 {
+    font-size: 48px;
+    color: #ff6b95;
+}
+
+.hero p {
+    font-size: 20px;
+    margin: 15px 0;
+}
+
+/* ================= BUTTON ================= */
+.btn {
+    display: inline-block;
+    background: #ff6b95;
+    color: #fff;
+    padding: 12px 30px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #ff4d7a;
+}
+
+/* ================= FORMS ================= */
+form {
+    max-width: 500px;
+    margin: 30px auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+form label {
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: block;
+}
+
+form input,
+form textarea,
+form select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+/* ================= CLASS BUTTONS ================= */
+.class-buttons {
+    margin: 20px 0;
+}
+
+.class-buttons .class-btn {
+    padding: 10px 20px;
+    margin-right: 10px;
+    border: none;
+    border-radius: 6px;
+    background: #90e0f4;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.class-buttons .class-btn:hover {
+    background: #ffb6c1;
+}
+
+.class-buttons .class-btn.active {
+    background: #ff6b95;
+    color: #fff;
+}
+
+/* ================= DASHBOARD TABS ================= */
+.tabs {
+    display: flex;
+    margin: 20px 0;
+}
+
+.tabs button {
+    padding: 10px 20px;
+    border: none;
+    background:#90e0f4;
+    cursor: pointer;
+    margin-right: 5px;
+    border-radius: 6px 6px 0 0;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.tabs button:hover {
+    background: #ffb6c1;
+}
+
+.tabs button.active {
+    background: #ff6b95;
+    color: #fff;
+}
+
+.tab-content {
+    display: none;
+    background: #fff;
+    padding: 20px;
+    border-radius: 0 6px 6px 6px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* ================= TABLES ================= */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0;
+    background: #fff;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #ccc;
+    text-align: left;
+}
+
+th {
+    background: #ff6b95;
+    color: #fff;
+}
+
+/* ================= ABOUT PAGE ================= */
+.about-section {
+    padding: 40px 50px;
+}
+
+.about-section h2 {
+    text-align: center;
+    color: #ff6b95;
+    margin-bottom: 30px;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.about-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.about-card h3 {
+    color: #ff6b95;
+    margin-bottom: 10px;
+}
+
+.feature-list {
+    padding-left: 20px;
+}
+
+.feature-list li {
+    margin: 6px 0;
+}
+
+/* ================= CONTACT PAGE ================= */
+/* .contact-section {
+    padding: 40px 50px;
+    text-align: center;
+}
+
+.contact-container {
+    max-width: 600px;
+    margin: auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+} */
+
+/* ================= FOOTER ================= */
+.footer {
+    background: #ff6b95;
+    color: #fff;
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: 60px;
+}
+
+.footer-links {
+    margin: 15px 0;
+}
+
+.footer-links a {
+    color: #fff;
+    margin: 0 10px;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+/* ================= DARK MODE ================= */
+body.dark {
+    background: #1a1a1a;
+    color: #f1f1f1;
+}
+
+body.dark nav {
+    background: #222;
+}
+
+body.dark .hero {
+    background: #333;
+    color: #fff;
+}
+
+body.dark .card,
+body.dark form,
+body.dark .user-dropdown {
+    background: #2c2c2c;
+    color: #fff;
+}
+
+body.dark .btn,
+body.dark .user-dropdown button {
+    background: #ff6b95;
+    color: #fff;
+}

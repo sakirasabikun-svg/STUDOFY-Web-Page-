@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studofy Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav>
+    <div class="logo">Studofy</div>
+    <div class="nav-buttons">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <!-- Dark Mode Toggle -->
+    <button id="dark-toggle">🌙</button>
+
+    <!-- User Profile -->
+    <div class="user-profile">
+        <img src="default-user.png" alt="User" id="user-img">
+        <div class="user-dropdown" id="user-dropdown">
+            <p id="profile-name">Name: User</p>
+            <p id="profile-email">Email: user@example.com</p>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </div>
+</nav>
+
+<!-- ===== HERO / HEADER ===== -->
+<section class="hero">
+    <h1>Welcome to Studofy</h1>
+    <p>Manage students, marks, and attendance easily.</p>
+</section>
+
+<!-- ===== CARDS / STATS ===== -->
+<section class="cards-section">
+    <div class="card stat-card">
+        <h3>Students</h3>
+        <p>120</p>
+    </div>
+    <div class="card stat-card">
+        <h3>Marks Entered</h3>
+        <p>340</p>
+    </div>
+    <div class="card stat-card">
+        <h3>Attendance</h3>
+        <p>98%</p>
+    </div>
+</section>
+
+<script src="main.js"></script>
+</body>
+</html>

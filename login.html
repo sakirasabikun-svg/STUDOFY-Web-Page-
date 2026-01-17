@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Studofy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Studofy</div>
+        <div class="nav-buttons">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="login.html" class="active">Login</a>
+        </div>
+    </nav>
+
+    <!-- Login Section -->
+    <div class="hero" style="padding: 100px 20px 50px; text-align: center; background: #ffe5f0;">
+        <h2>Login to Studofy</h2>
+        <div id="login-message" class="message"></div>
+        <form id="login-form" style="max-width: 400px; margin: 20px auto;">
+            <div class="form-group">
+                <label for="login-email">Email:</label>
+                <input type="email" id="login-email" name="login-email" required>
+            </div>
+            <div class="form-group">
+                <label for="login-password">Password:</label>
+                <input type="password" id="login-password" name="login-password" required>
+            </div>
+            <button type="submit" class="btn">Login</button>
+        </form>
+        <p style="margin-top: 15px;">
+            Don't have an account? 
+            <a href="signup.html" style="color: #ff6b95; font-weight: 600;">Sign Up</a>
+        </p>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>© 2023 Studofy - Student Management System</p>
+        <p>Manage students, marks, and attendance easily with our comprehensive platform</p>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="login.html">Login</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+        </div>
+        <p style="margin-top: 20px;">Contact: info@studofy.com | Phone: +880 1234-567890</p>
+    </div>
+      <script src="main.js"></script>
+    <!-- JS
+    <script src="main.js"></script>
+    <script>
+        // ====================== Login with JSON/localStorage ======================
+        const loginForm = document.getElementById('login-form');
+
+        loginForm.addEventListener('submit', function(e){
+            e.preventDefault();
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value.trim();
+
+            // Get saved users from localStorage
+            let users = JSON.parse(localStorage.getItem('users')) || [];
+
+            // Check if email exists
+            const user = users.find(u => u.email === email && u.password === password);
+
+            if(user){
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                alert('Login successful! Redirecting to Dashboard...');
+                window.location.href = "dashboard.html";
+            } else {
+                const msg = document.getElementById('login-message');
+                msg.textContent = 'Invalid email or password!';
+                msg.style.display = 'block';
+                msg.style.backgroundColor = '#f8d7da';
+                msg.style.color = '#721c24';
+                setTimeout(()=> msg.style.display = 'none', 3000);
+            }
+        });
+    </script> -->
+</body>
+</html>

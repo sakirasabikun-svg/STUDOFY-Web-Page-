@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Studofy</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="new.css">
+    
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Studofy</div>
+        <div class="nav-buttons">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html" class="active">Contact Us</a>
+            <a href="index.html#login">Login</a>
+        </div>
+        <div class="nav-actions">
+            <!-- Dark Mode Toggle -->
+            <button id="dark-mode-toggle">🌙</button>
+
+            <!-- User Profile -->
+            <div class="user-profile">
+                <button id="user-btn">User ▼</button>
+                <div class="user-dropdown">
+                    <img src="default-user.png" alt="User">
+                    <p id="profile-name">Name: User</p>
+                    <p id="profile-email">Email: user@example.com</p>
+                    <button onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contact Section -->
+    <div class="contact-section">
+        <h2>Contact Us</h2>
+        <div class="contact-container">
+            <!-- Get In Touch Card -->
+            <div class="contact-card">
+                <h3>Get In Touch</h3>
+                <p>Have questions or need support? We're here to help! Reach out to us through any of the following channels:</p>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <strong>Address:</strong><br>
+                            123 Education Street, Academic City, BD 1207
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <strong>Phone:</strong><br>
+                            +880 1234-567890
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div>
+                            <strong>Email:</strong><br>
+                            info@studofy.com
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">🕒</div>
+                        <div>
+                            <strong>Business Hours:</strong><br>
+                            Sunday - Thursday: 9AM - 6PM
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Send Us a Message Card -->
+            <div class="contact-card">
+                <h3>Send Us a Message</h3>
+                <form id="contact-form">
+                    <div class="form-group">
+                        <label for="contact-name">Your Name:</label>
+                        <input type="text" id="contact-name" name="contact-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-email">Your Email:</label>
+                        <input type="email" id="contact-email" name="contact-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-subject">Subject:</label>
+                        <input type="text" id="contact-subject" name="contact-subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-message">Message:</label>
+                        <textarea id="contact-message" name="contact-message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>© 2023 Studofy - Student Management System</p>
+        <p>Manage students, marks, and attendance easily with our comprehensive platform</p>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#login">Login</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+        </div>
+        <p style="margin-top: 20px;">Contact: info@studofy.com | Phone: +880 1234-567890</p>
+    </div>
+
+    <!-- Scripts -->
+    <!-- <script>
+        // User Dropdown Toggle
+        const userBtn = document.getElementById('user-btn');
+        const userProfile = document.querySelector('.user-profile');
+
+        userBtn.addEventListener('click', () => {
+            userProfile.classList.toggle('active');
+        });
+
+        document.addEventListener('click', function(event) {
+            if (!userProfile.contains(event.target) && event.target !== userBtn) {
+                userProfile.classList.remove('active');
+            }
+        });
+
+        // Dark Mode Toggle
+        const darkModeBtn = document.getElementById('dark-mode-toggle');
+        darkModeBtn.addEventListener('click', () => {
+            document.body.classList.toggle('dark');
+        });
+
+        function logout() {
+            alert("Logout clicked!");
+            // Add your logout logic here
+        }
+    </script> -->
+</body>
+</html>
