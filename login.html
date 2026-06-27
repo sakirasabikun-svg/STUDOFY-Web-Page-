@@ -5,24 +5,128 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Studofy</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="new.css">
+    
+    <style>
+        .custom-nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: #ffffff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px !important; 
+        }
+
+        /* Day/Night Mode বাটন স্টাইল */
+        #theme-toggle-btn {
+            font-size: 16px;
+            font-weight: 600;
+            background: #ffe5f0;
+            border: 2px solid #ff6b95;
+            color: #ff6b95;
+            padding: 6px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-left: 15px;
+        }
+
+        #theme-toggle-btn:hover {
+            background: #ff6b95;
+            color: #ffffff;
+        }
+
+        #mobile-menu-btn {
+            font-size: 30px;
+            background: none;
+            border: none;
+            color: #ff6b95;
+            cursor: pointer;
+            display: none; 
+        }
+
+        /* লগইন পেজের হিরো ব্যাকগ্রাউন্ড ডার্ক মোড স্টাইল */
+        body.dark-mode .hero {
+            background: #1a1a1a !important;
+            color: #ffffff !important;
+        }
+
+        body.dark-mode #login-form {
+            background: #252525 !important;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.05);
+        }
+
+        body.dark-mode #login-form label {
+            color: #ffffff !important;
+        }
+
+        body.dark-mode #login-form input {
+            background: #333333 !important;
+            color: #ffffff !important;
+            border: 1px solid #555555 !important;
+        }
+
+        /* মোবাইল স্ক্রিনের জন্য ডিজাইন */
+        @media (max-width: 768px) {
+            #mobile-menu-btn {
+                display: block; 
+            }
+
+            .custom-nav .nav-buttons {
+                display: none; 
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #ffffff;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                padding: 15px 0;
+                text-align: center;
+            }
+
+            body.dark-mode .custom-nav .nav-buttons {
+                background: #1e1e1e !important;
+            }
+
+            .custom-nav .nav-buttons.show-menu {
+                display: flex !important;
+            }
+
+            .custom-nav .nav-buttons a {
+                margin: 10px 0 !important;
+                display: block !important;
+            }
+        }
+    </style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav>
-        <div class="logo">Studofy</div>
-        <div class="nav-buttons">
+    <nav class="custom-nav">
+        <div style="display: flex; align-items: center;">
+            <div class="logo" style="font-size: 24px; font-weight: bold; color: #ff6b95;">Studofy</div>
+            <button id="theme-toggle-btn">☀️ Day Mode</button>
+        </div>
+        
+        <button id="mobile-menu-btn">☰</button>
+        
+        <div class="nav-buttons" id="nav-menu">
             <a href="index.html">Home</a>
             <a href="about.html">About Us</a>
             <a href="contact.html">Contact Us</a>
-            <a href="login.html" class="active">Login</a>
+            <a href="login.html">Login</a>
         </div>
     </nav>
 
-    <!-- Login Section -->
-    <div class="hero" style="padding: 100px 20px 50px; text-align: center; background: #ffe5f0;">
+    <div class="hero" style="padding: 120px 20px 50px; text-align: center; background: #ffe5f0; min-height: calc(100vh - 80px);">
         <h2>Login to Studofy</h2>
         <div id="login-message" class="message"></div>
-        <form id="login-form" style="max-width: 400px; margin: 20px auto;">
+        <form id="login-form" style="max-width: 400px; margin: 20px auto; text-align: left;">
             <div class="form-group">
                 <label for="login-email">Email:</label>
                 <input type="email" id="login-email" name="login-email" required>
@@ -31,7 +135,7 @@
                 <label for="login-password">Password:</label>
                 <input type="password" id="login-password" name="login-password" required>
             </div>
-            <button type="submit" class="btn">Login</button>
+            <button type="submit" class="btn" style="width: 100%;">Login</button>
         </form>
         <p style="margin-top: 15px;">
             Don't have an account? 
@@ -39,7 +143,6 @@
         </p>
     </div>
 
-    <!-- Footer -->
     <div class="footer">
         <p>© 2023 Studofy - Student Management System</p>
         <p>Manage students, marks, and attendance easily with our comprehensive platform</p>
@@ -53,37 +156,64 @@
         </div>
         <p style="margin-top: 20px;">Contact: info@studofy.com | Phone: +880 1234-567890</p>
     </div>
-      <script src="main.js"></script>
-    <!-- JS
+
     <script src="main.js"></script>
     <script>
+        // ১. মোবাইল রেসপন্সিভ মেনু টগল জাভাস্ক্রিপ্ট
+        document.addEventListener("DOMContentLoaded", () => {
+            const menuBtn = document.getElementById("mobile-menu-btn");
+            const navMenu = document.getElementById("nav-menu");
+
+            if (menuBtn && navMenu) {
+                menuBtn.addEventListener("click", () => {
+                    navMenu.classList.toggle("show-menu");
+                });
+            }
+        });
+
+        // ২. Day/Night Mode টগল জাভাস্ক্রিপ্ট কোড
+        const themeBtn = document.getElementById("theme-toggle-btn");
+        if (themeBtn) {
+            themeBtn.addEventListener("click", () => {
+                document.body.classList.toggle("dark-mode");
+                
+                if (document.body.classList.contains("dark-mode")) {
+                    themeBtn.innerHTML = "🌙 Night Mode";
+                } else {
+                    themeBtn.innerHTML = "☀️ Day Mode";
+                }
+            });
+        }
+
         // ====================== Login with JSON/localStorage ======================
         const loginForm = document.getElementById('login-form');
 
-        loginForm.addEventListener('submit', function(e){
-            e.preventDefault();
-            const email = document.getElementById('login-email').value.trim();
-            const password = document.getElementById('login-password').value.trim();
+        if(loginForm) {
+            loginForm.addEventListener('submit', function(e){
+                e.preventDefault();
+                const email = document.getElementById('login-email').value.trim();
+                const password = document.getElementById('login-password').value.trim();
 
-            // Get saved users from localStorage
-            let users = JSON.parse(localStorage.getItem('users')) || [];
+                // Get saved users from localStorage
+                let users = JSON.parse(localStorage.getItem('users')) || [];
 
-            // Check if email exists
-            const user = users.find(u => u.email === email && u.password === password);
+                // Check if email exists
+                const user = users.find(u => u.email === email && u.password === password);
 
-            if(user){
-                localStorage.setItem('currentUser', JSON.stringify(user));
-                alert('Login successful! Redirecting to Dashboard...');
-                window.location.href = "dashboard.html";
-            } else {
-                const msg = document.getElementById('login-message');
-                msg.textContent = 'Invalid email or password!';
-                msg.style.display = 'block';
-                msg.style.backgroundColor = '#f8d7da';
-                msg.style.color = '#721c24';
-                setTimeout(()=> msg.style.display = 'none', 3000);
-            }
-        });
-    </script> -->
+                if(user){
+                    localStorage.setItem('currentUser', JSON.stringify(user));
+                    alert('Login successful! Redirecting to Dashboard...');
+                    window.location.href = "dashboard.html";
+                } else {
+                    const msg = document.getElementById('login-message');
+                    msg.textContent = 'Invalid email or password!';
+                    msg.style.display = 'block';
+                    msg.style.backgroundColor = '#f8d7da';
+                    msg.style.color = '#721c24';
+                    setTimeout(()=> msg.style.display = 'none', 3000);
+                }
+            });
+        }
+    </script>
 </body>
 </html>

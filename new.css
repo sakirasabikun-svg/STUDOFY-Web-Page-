@@ -1,23 +1,19 @@
-/* ================= FEATURES SECTION ================= */
 .features {
-    padding: 80px 20px 60px; /* top padding adjusted for fixed navbar */
+    padding: 60px 20px;
     text-align: center;
     background: #fff0f5;
 }
-
 .features h2 {
     font-size: 2.5rem;
     color: #ff5c8a;
     margin-bottom: 40px;
 }
-
 .feature-cards {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 30px;
 }
-
 .card {
     background: #fff;
     padding: 25px;
@@ -26,42 +22,35 @@
     box-shadow: 0 8px 20px rgba(0,0,0,0.1);
     transition: transform 0.3s, box-shadow 0.3s;
 }
-
 .card:hover {
     transform: translateY(-10px);
     box-shadow: 0 15px 30px rgba(0,0,0,0.2);
 }
-
 .card h3 {
     color: #ff5c8a;
     margin-bottom: 15px;
 }
-
 .card p {
     color: #333;
     font-size: 0.95rem;
 }
 
-/* ================= STATISTICS SECTION ================= */
 .statistics {
-    padding: 80px 20px 60px; /* top padding adjusted */
+    padding: 60px 20px;
     text-align: center;
     background: #ffe6f0;
 }
-
 .statistics h2 {
     font-size: 2.5rem;
     color: #ff5c8a;
     margin-bottom: 40px;
 }
-
 .stats-cards {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 30px;
 }
-
 .stat-card {
     background: #fff;
     padding: 25px;
@@ -69,118 +58,15 @@
     width: 200px;
     box-shadow: 0 8px 20px rgba(0,0,0,0.1);
 }
-
 .stat-card h3 {
     color: #ff5c8a;
     font-size: 2rem;
     margin-bottom: 10px;
 }
-
 .stat-card p {
     font-size: 1rem;
     color: #333;
 }
-
-/* ================= ABOUT SECTION ================= */
-.about-section {
-    padding: 80px; /* top padding adjusted */
-    background: #fff;
-    text-align: center;
-}
-
-.about-section h2 {
-    padding: 60px;
-    font-size: 2.5rem;
-    color: #ff5c8a;
-    margin-bottom: 40px;
-}
-
-.about-content {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 20px;
-}
-
-.about-card {
-    background: #fff;
-    padding: 25px;
-    border-radius: 15px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
-}
-
-.about-card h3 {
-    color: #ff5c8a;
-    margin-bottom: 15px;
-}
-
-.about-card p {
-    font-size: 1rem;
-    color: #333;
-}
-
-/* ================= CONTACT CARDS ================= */
-.contact-section {
-    padding: 100px 80px 80px; /* top padding adjusted */
-    text-align: center;
-    background: #fff0f5;
-}
-.contact-container {
-    display: flex;
-    gap: 50px;
-    flex-wrap: nowrap; /* wrap বন্ধ */
-    justify-content: center;
-    align-items: flex-start;
-    max-width: 900px; /* container side properly centered */
-    margin: 0 auto; /* center horizontally */
-    padding: 100px 20px 60px; /* top padding adjusted */
-}
-
-.contact-card {
-    flex: 1 1 400px; /* min width 400px, flexible grow */
-    max-width: 400px;
-    width: 100%;
-    padding: 20px 15px; /* compact height */
-    border-radius: 15px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
-}
-
-.contact-card h3 {
-    color: #ff5c8a;
-    margin-bottom: 10px; /* less gap */
-}
-
-.contact-card p {
-    font-size: 0.95rem; /* slightly smaller */
-    color: #333;
-    margin-bottom: 12px;
-}
-
-.contact-details .contact-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    margin-bottom: 10px; /* less space between items */
-}
-
-.contact-icon {
-    font-size: 1.5rem;
-}
-
-/* ================= RESPONSIVE ================= */
-@media screen and (max-width: 768px) {
-    .contact-container {
-        flex-direction: column; /* mobile stacked */
-        align-items: center;
-    }
-
-    .contact-card {
-        width: 80%;
-        max-width: none;
-        margin-bottom: 20px; /* space between stacked cards */
-    }
-}
-
-
 /* ================= FOOTER ================= */
 .footer {
     background: #ff6b95;
@@ -205,14 +91,3 @@
     text-decoration: underline;
 }
 
-/* ================= RESPONSIVE FIX ================= */
-@media screen and (max-width: 768px) {
-    .feature-cards, .stats-cards, .about-content {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .card, .stat-card, .about-card {
-        width: 80%;
-    }
-}

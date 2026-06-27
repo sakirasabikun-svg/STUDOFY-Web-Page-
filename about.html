@@ -6,36 +6,97 @@
     <title>About Us - Studofy</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="new.css">
+    
+    <style>
+        .custom-nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: #ffffff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px !important; 
+        }
+
+        /* Day/Night Mode বাটন স্টাইল */
+        #theme-toggle-btn {
+            font-size: 16px;
+            font-weight: 600;
+            background: #ffe5f0;
+            border: 2px solid #ff6b95;
+            color: #ff6b95;
+            padding: 6px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-left: 15px;
+        }
+
+        #theme-toggle-btn:hover {
+            background: #ff6b95;
+            color: #ffffff;
+        }
+
+        #mobile-menu-btn {
+            font-size: 30px;
+            background: none;
+            border: none;
+            color: #ff6b95;
+            cursor: pointer;
+            display: none; 
+        }
+
+        /* মোবাইল স্ক্রিনের জন্য ডিজাইন */
+        @media (max-width: 768px) {
+            #mobile-menu-btn {
+                display: block; 
+            }
+
+            .custom-nav .nav-buttons {
+                display: none; 
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #ffffff;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                padding: 15px 0;
+                text-align: center;
+            }
+
+            .custom-nav .nav-buttons.show-menu {
+                display: flex !important;
+            }
+
+            .custom-nav .nav-buttons a {
+                margin: 10px 0 !important;
+                display: block !important;
+            }
+        }
+    </style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav>
-        <div class="logo">Studofy</div>
-        <div class="nav-buttons">
-            <a href="index.html">Home</a>
-            <a href="about.html" class="active">About Us</a>
-            <a href="contact.html">Contact Us</a>
-            <a href="index.html#login">Login</a>
+    <nav class="custom-nav">
+        <div style="display: flex; align-items: center;">
+            <div class="logo" style="font-size: 24px; font-weight: bold; color: #ff6b95;">Studofy</div>
+            <button id="theme-toggle-btn">☀️ Day Mode</button>
         </div>
-        <div class="nav-actions">
-            <!-- Dark Mode Toggle -->
-            <button id="dark-mode-toggle">🌙</button>
-
-            <!-- User Profile -->
-            <div class="user-profile">
-                <button id="user-btn">User ▼</button>
-                <div class="user-dropdown">
-                    <img src="default-user.png" alt="User">
-                    <p id="profile-name">Name: User</p>
-                    <p id="profile-email">Email: user@example.com</p>
-                    <button onclick="logout()">Logout</button>
-                </div>
-            </div>
+        
+        <button id="mobile-menu-btn">☰</button>
+        
+        <div class="nav-buttons" id="nav-menu">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="login.html">Login</a>
         </div>
     </nav>
 
-    <!-- About Us Section -->
-    <div class="about-section">
+    <div class="about-section" style="padding-top: 120px;">
         <h2>About Studofy</h2>
         <div class="about-content">
             <div class="about-card">
@@ -64,13 +125,12 @@
         </div>
     </div>
 
-    <!-- Footer -->
     <div class="footer">
         <p>© 2023 Studofy - Student Management System</p>
         <p>Manage students, marks, and attendance easily with our comprehensive platform</p>
         <div class="footer-links">
             <a href="index.html">Home</a>
-            <a href="index.html#login">Login</a>
+            <a href="login.html">Login</a>
             <a href="about.html">About Us</a>
             <a href="contact.html">Contact Us</a>
             <a href="#">Privacy Policy</a>
@@ -79,32 +139,32 @@
         <p style="margin-top: 20px;">Contact: info@studofy.com | Phone: +880 1234-567890</p>
     </div>
 
-    <!-- Scripts -->
-    <!-- <script>
-        // User Dropdown Toggle
-        const userBtn = document.getElementById('user-btn');
-        const userProfile = document.querySelector('.user-profile');
+    <script>
+        // ১. মোবাইল রেসপন্সিভ মেনু টগল জাভাস্ক্রিপ্ট
+        document.addEventListener("DOMContentLoaded", () => {
+            const menuBtn = document.getElementById("mobile-menu-btn");
+            const navMenu = document.getElementById("nav-menu");
 
-        userBtn.addEventListener('click', () => {
-            userProfile.classList.toggle('active');
-        });
-
-        document.addEventListener('click', function(event) {
-            if (!userProfile.contains(event.target) && event.target !== userBtn) {
-                userProfile.classList.remove('active');
+            if (menuBtn && navMenu) {
+                menuBtn.addEventListener("click", () => {
+                    navMenu.classList.toggle("show-menu");
+                });
             }
         });
 
-        // Dark Mode Toggle
-        const darkModeBtn = document.getElementById('dark-mode-toggle');
-        darkModeBtn.addEventListener('click', () => {
-            document.body.classList.toggle('dark');
-        });
-
-        function logout() {
-            alert("Logout clicked!");
-            // Add your logout logic here
+        // ২. Day/Night Mode টগল জাভাস্ক্রিপ্ট কোড
+        const themeBtn = document.getElementById("theme-toggle-btn");
+        if (themeBtn) {
+            themeBtn.addEventListener("click", () => {
+                document.body.classList.toggle("dark-mode");
+                
+                if (document.body.classList.contains("dark-mode")) {
+                    themeBtn.innerHTML = "🌙 Night Mode";
+                } else {
+                    themeBtn.innerHTML = "☀️ Day Mode";
+                }
+            });
         }
-    </script> -->
+    </script>
 </body>
 </html>

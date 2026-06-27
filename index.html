@@ -6,96 +6,192 @@
     <title>Studofy - Student Management</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="new.css">
+    
+    <style>
+        .custom-nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: #ffffff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px !important; 
+        }
+
+        /* Day/Night Mode বাটন স্টাইল */
+        #theme-toggle-btn {
+            font-size: 16px;
+            font-weight: 600;
+            background: #ffe5f0;
+            border: 2px solid #ff6b95;
+            color: #ff6b95;
+            padding: 6px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-left: 15px;
+        }
+
+        #theme-toggle-btn:hover {
+            background: #ff6b95;
+            color: #ffffff;
+        }
+
+        #mobile-menu-btn {
+            font-size: 30px;
+            background: none;
+            border: none;
+            color: #ff6b95;
+            cursor: pointer;
+            display: none; 
+        }
+
+        /* ======================== NIGHT MODE CSS ======================== */
+        /* যখন বডিতে .dark-mode ক্লাস যোগ হবে, তখন এই কালারগুলো কাজ করবে */
+        body.dark-mode {
+            background-color: #121212 !important;
+            color: #ffffff !important;
+        }
+
+        body.dark-mode .custom-nav,
+        body.dark-mode .footer {
+            background-color: #1e1e1e !important;
+            color: #ffffff !important;
+            box-shadow: 0 2px 6px rgba(255,255,255,0.05);
+        }
+
+        body.dark-mode .custom-nav .nav-buttons a,
+        body.dark-mode .footer-links a {
+            color: #ffffff !important;
+        }
+
+        body.dark-mode #theme-toggle-btn {
+            background: #333333;
+            border-color: #ffffff;
+            color: #ffffff;
+        }
+
+        body.dark-mode .features {
+            background: #1a1a1a !important;
+        }
+
+        body.dark-mode .statistics {
+            background: #22141a !important; /* হালকা ডার্ক পিঙ্ক ভাইব */
+        }
+
+        body.dark-mode .card,
+        body.dark-mode .stat-card {
+            background: #252525 !important;
+            color: #ffffff !important;
+            box-shadow: 0 8px 20px rgba(255,255,255,0.05) !important;
+        }
+
+        body.dark-mode .card p,
+        body.dark-mode .stat-card p {
+            color: #bbb !important;
+        }
+
+        /* মোবাইল স্ক্রিনের জন্য ডিজাইন */
+        @media (max-width: 768px) {
+            #mobile-menu-btn {
+                display: block; 
+            }
+
+            .custom-nav .nav-buttons {
+                display: none; 
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #ffffff;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                padding: 15px 0;
+                text-align: center;
+            }
+
+            body.dark-mode .custom-nav .nav-buttons {
+                background: #1e1e1e !important;
+            }
+
+            .custom-nav .nav-buttons.show-menu {
+                display: flex !important;
+            }
+
+            .custom-nav .nav-buttons a {
+                margin: 10px 0 !important;
+                display: block !important;
+            }
+        }
+    </style>
 </head>
 <body>
-    <!-- Navigation -->
-    <!-- <nav>
-        <div class="logo">Studofy</div>
-        <div class="nav-buttons">
+
+    <nav class="custom-nav">
+        <div style="display: flex; align-items: center;">
+            <div class="logo" style="font-size: 24px; font-weight: bold; color: #ff6b95;">Studofy</div>
+            <button id="theme-toggle-btn">☀️ Day Mode</button>
+        </div>
+        
+        <button id="mobile-menu-btn">☰</button>
+        
+        <div class="nav-buttons" id="nav-menu">
             <a href="index.html">Home</a>
             <a href="about.html">About Us</a>
             <a href="contact.html">Contact Us</a>
             <a href="login.html">Login</a>
         </div>
-    </nav> -->
-     
-    <nav>
-    <div class="logo">Studofy</div>
-    
-    <div class="nav-buttons">
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
-        <!-- If user is logged in, hide login button -->
-        <a href="login.html" id="login-btn">Login</a>
-    </div>
+    </nav>
 
-    <!-- Dark Mode Toggle -->
-    <button id="dark-toggle">🌙</button>
-
-    <!-- User Profile Button inside navbar -->
-    <div class="user-profile">
-        <button id="user-btn">User ▼</button>
-        <div class="user-dropdown" id="user-dropdown">
-            <img src="default-user.png" alt="User" id="user-img">
-            <p id="profile-name">Name: User</p>
-            <p id="profile-email">Email: user@example.com</p>
-            <button onclick="logout()">Logout</button>
-        </div>
-    </div>
-</nav>
-
-
-    <!-- Hero Section -->
     <div class="hero">
         <h1>Welcome to Studofy</h1>
         <p>Revolutionizing Student Management with Simplicity and Efficiency</p>
         <a href="login.html" class="btn">Get Started</a>
     </div>
-    <!-- Features Section -->
+
     <section class="features">
-    <h2>Our Features</h2>
-    <div class="feature-cards">
-        <div class="card">
-            <h3>Student Management</h3>
-            <p>Easily add, edit, and remove student records with our intuitive system.</p>
+        <h2>Our Features</h2>
+        <div class="feature-cards">
+            <div class="card">
+                <h3>Student Management</h3>
+                <p>Easily add, edit, and remove student records with our intuitive system.</p>
+            </div>
+            <div class="card">
+                <h3>Marks & Attendance Tracking</h3>
+                <p>Track students' marks and attendance in real-time efficiently.</p>
+            </div>
+            <div class="card">
+                <h3>Reports & Analytics</h3>
+                <p>Generate insightful reports to evaluate student performance quickly.</p>
+            </div>
         </div>
-        <div class="card">
-            <h3>Marks & Attendance Tracking</h3>
-            <p>Track students' marks and attendance in real-time efficiently.</p>
-        </div>
-        <div class="card">
-            <h3>Reports & Analytics</h3>
-            <p>Generate insightful reports to evaluate student performance quickly.</p>
-        </div>
-    </div>
-</section>
-<!-- Statistics Section -->
-<section class="statistics">
-    <h2>Platform Statistics</h2>
-    <div class="stats-cards">
-        <div class="stat-card">
-            <h3><span class="counter" data-target="1200">0</span>+</h3>
-            <p>Total Students</p>
-        </div>
-        <div class="stat-card">
-            <h3><span class="counter" data-target="80">0</span>+</h3>
-            <p>Teachers</p>
-        </div>
-        <div class="stat-card">
-            <h3><span class="counter" data-target="5000">0</span>+</h3>
-            <p>Marks Entered</p>
-        </div>
-        <div class="stat-card">
-            <h3><span class="counter" data-target="95">0</span>%</h3>
-            <p>Average Attendance</p>
-        </div>
-    </div>
-</section>
+    </section>
 
+    <section class="statistics">
+        <h2>Platform Statistics</h2>
+        <div class="stats-cards">
+            <div class="stat-card">
+                <h3><span class="counter" data-target="1200">0</span>+</h3>
+                <p>Total Students</p>
+            </div>
+            <div class="stat-card">
+                <h3><span class="counter" data-target="80">0</span>+</h3>
+                <p>Teachers</p>
+            </div>
+            <div class="stat-card">
+                <h3><span class="counter" data-target="5000">0</span>+</h3>
+                <p>Marks Entered</p>
+            </div>
+            <div class="stat-card">
+                <h3><span class="counter" data-target="95">0</span>%</h3>
+                <p>Average Attendance</p>
+            </div>
+        </div>
+    </section>
 
-
-    <!-- Footer -->
     <div class="footer">
         <p>© 2023 Studofy - Student Management System</p>
         <p>Manage students, marks, and attendance easily with our comprehensive platform</p>
@@ -109,24 +205,53 @@
         </div>
         <p style="margin-top: 20px;">Contact: info@studofy.com | Phone: +880 1234-567890</p>
     </div>
-    <!-- JS -->
-   <script>
-const counters = document.querySelectorAll('.counter');
-counters.forEach(counter => {
-    const updateCount = () => {
-        const target = +counter.getAttribute('data-target');
-        const count = +counter.innerText;
-        const increment = target / 200; // adjust speed
-        if(count < target){
-            counter.innerText = Math.ceil(count + increment);
-            setTimeout(updateCount, 10);
-        } else {
-            counter.innerText = target;
+
+    <script>
+        // ১. অ্যানিমেটেড কাউন্টার স্ক্রিপ্ট
+        const counters = document.querySelectorAll('.counter');
+        counters.forEach(counter => {
+            const updateCount = () => {
+                const target = +counter.getAttribute('data-target');
+                const count = +counter.innerText;
+                const increment = target / 200;
+                if(count < target){
+                    counter.innerText = Math.ceil(count + increment);
+                    setTimeout(updateCount, 10);
+                } else {
+                    counter.innerText = target;
+                }
+            };
+            updateCount();
+        });
+
+        // ২. মোবাইল রেসপন্সিভ মেনু টগল জাভাস্ক্রিপ্ট
+        document.addEventListener("DOMContentLoaded", () => {
+            const menuBtn = document.getElementById("mobile-menu-btn");
+            const navMenu = document.getElementById("nav-menu");
+
+            if (menuBtn && navMenu) {
+                menuBtn.addEventListener("click", () => {
+                    navMenu.classList.toggle("show-menu");
+                });
+            }
+        });
+
+        // ৩. Day/Night Mode টগল জাভাস্ক্রিপ্ট কোড
+        const themeBtn = document.getElementById("theme-toggle-btn");
+        if (themeBtn) {
+            themeBtn.addEventListener("click", () => {
+                // বডিতে dark-mode ক্লাসটি অন/অফ করবে
+                document.body.classList.toggle("dark-mode");
+                
+                // বাটন টেক্সট পরিবর্তন করার লজিক
+                if (document.body.classList.contains("dark-mode")) {
+                    themeBtn.innerHTML = "🌙 Night Mode";
+                } else {
+                    themeBtn.innerHTML = "☀️ Day Mode";
+                }
+            });
         }
-    };
-    updateCount();
-});
-</script>
+    </script>
 
 </body>
 </html>

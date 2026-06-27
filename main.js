@@ -1,26 +1,28 @@
 // ================= GLOBAL =================
 let currentUser = null;
-let currentClass = "1"; // always string for localStorage
+let currentClass = 1;
 
 // ================= LOCAL STORAGE DATA =================
 let users = JSON.parse(localStorage.getItem('users')) || []; // {name, email, password}
-let students = JSON.parse(localStorage.getItem('students')) || {"1": [],"2": [],"3": [],"4": [],"5": []};
-let marks = JSON.parse(localStorage.getItem('marks')) || {"1":{},"2":{},"3":{},"4":{},"5":{}};
-let attendance = JSON.parse(localStorage.getItem('attendance')) || {"1": [],"2": [],"3": [],"4": [],"5": []};
+let students = JSON.parse(localStorage.getItem('students')) || {1: [],2: [],3: [],4: [],5: []};
+let marks = JSON.parse(localStorage.getItem('marks')) || {1:{},2:{},3:{},4:{},5:{}};
+let attendance = JSON.parse(localStorage.getItem('attendance')) || {1: [],2: [],3: [],4: [],5: []};
+
+// ================= PAGE NAVIGATION =================
+function showPage(pageId){
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    let page = document.getElementById(pageId);
+    if(page) page.classList.add('active');
+}
 
 // ================= SIGNUP =================
 const signupForm = document.getElementById('signup-form');
 if(signupForm){
     signupForm.addEventListener('submit', function(e){
         e.preventDefault();
-        const name = document.getElementById('signup-name').value.trim();
-        const email = document.getElementById('signup-email').value.trim();
-        const password = document.getElementById('signup-password').value.trim();
-
-        if(!name || !email || !password){
-            alert('Fill all fields!');
-            return;
-        }
+        const name = document.getElementById('signup-name').value;
+        const email = document.getElementById('signup-email').value;
+        const password = document.getElementById('signup-password').value;
 
         if(users.find(u => u.email === email)){
             alert('Email already registered!');
@@ -42,8 +44,8 @@ const loginForm = document.getElementById('login-form');
 if(loginForm){
     loginForm.addEventListener('submit', function(e){
         e.preventDefault();
-        const email = document.getElementById('login-email').value.trim();
-        const password = document.getElementById('login-password').value.trim();
+        const email = document.getElementById('login-email').value;
+        const password = document.getElementById('login-password').value;
 
         const user = users.find(u => u.email === email && u.password === password);
         if(!user){
@@ -78,13 +80,12 @@ function logout(){
 
 // ================= CLASS SELECTION =================
 function selectClass(classNumber){
-    currentClass = classNumber.toString();
+    currentClass = classNumber;
     document.querySelectorAll('.class-btn').forEach(btn => btn.classList.remove('active'));
-    if(event) event.target.classList.add('active');
-
-    document.getElementById('current-class').textContent = currentClass;
-    document.getElementById('view-class').textContent = currentClass;
-    document.getElementById('marks-class').textContent = currentClass;
+    event.target.classList.add('active');
+    document.getElementById('current-class').textContent = classNumber;
+    document.getElementById('view-class').textContent = classNumber;
+    document.getElementById('marks-class').textContent = classNumber;
     loadClassData();
 }
 
@@ -93,7 +94,7 @@ function showTab(tabId){
     document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
     document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
     document.getElementById(tabId).classList.add('active');
-    if(event) event.target.classList.add('active');
+    event.target.classList.add('active');
 
     if(tabId === 'view-students') loadStudentsTable();
     if(tabId === 'add-marks') loadStudentDropdown();
@@ -114,7 +115,7 @@ function loadClassData(){
 // ================= STUDENTS =================
 function loadStudentsTable(){
     const tbody = document.querySelector('#students-table tbody');
-    const classStudents = students[currentClass] || [];
+    const classStudents = students[currentClass];
     tbody.innerHTML = classStudents.length === 0 ? 
         '<tr><td colspan="3" style="text-align:center;padding:20px;color:#666;">No students yet</td></tr>' :
         classStudents.map(s => `<tr>
@@ -129,27 +130,15 @@ const addStudentForm = document.getElementById('add-student-form');
 if(addStudentForm){
     addStudentForm.addEventListener('submit', function(e){
         e.preventDefault();
-        const name = document.getElementById('student-name').value.trim();
+        const name = document.getElementById('student-name').value;
         const roll = parseInt(document.getElementById('student-roll').value);
-
-        if(!name || !roll){
-            alert('Fill name & roll!');
-            return;
+        if(name && roll){
+            students[currentClass].push({name, roll});
+            localStorage.setItem('students', JSON.stringify(students));
+            alert('Student added!');
+            addStudentForm.reset();
+            loadClassData();
         }
-
-        if(!students[currentClass]) students[currentClass] = [];
-
-        // check duplicate
-        if(students[currentClass].find(s => s.roll === roll)){
-            alert('Roll number already exists!');
-            return;
-        }
-
-        students[currentClass].push({name, roll});
-        localStorage.setItem('students', JSON.stringify(students));
-        alert('Student added!');
-        addStudentForm.reset();
-        loadClassData();
     });
 }
 
@@ -159,11 +148,9 @@ function deleteStudent(roll){
         students[currentClass] = students[currentClass].filter(s => s.roll !== roll);
         if(marks[currentClass][roll]) delete marks[currentClass][roll];
         attendance[currentClass] = attendance[currentClass].filter(a => a.roll !== roll);
-
         localStorage.setItem('students', JSON.stringify(students));
         localStorage.setItem('marks', JSON.stringify(marks));
         localStorage.setItem('attendance', JSON.stringify(attendance));
-
         loadClassData();
     }
 }
@@ -175,7 +162,6 @@ if(addMarksForm){
         e.preventDefault();
         const roll = parseInt(document.getElementById('marks-student').value);
         if(!roll) return alert('Select student');
-
         const markData = {
             bangla: parseInt(document.getElementById('bangla').value) || 0,
             english: parseInt(document.getElementById('english').value) || 0,
@@ -184,7 +170,6 @@ if(addMarksForm){
             religion: parseInt(document.getElementById('religion').value) || 0,
             ict: parseInt(document.getElementById('ict').value) || 0
         };
-
         if(!marks[currentClass]) marks[currentClass] = {};
         marks[currentClass][roll] = markData;
         localStorage.setItem('marks', JSON.stringify(marks));
@@ -198,7 +183,7 @@ function loadStudentDropdown(){
     const dropdown = document.getElementById('marks-student');
     if(!dropdown) return;
     dropdown.innerHTML = '<option value="">Select Student</option>';
-    (students[currentClass] || []).forEach(s => {
+    students[currentClass].forEach(s => {
         const opt = document.createElement('option');
         opt.value = s.roll;
         opt.textContent = `${s.name} (Roll: ${s.roll})`;
@@ -208,9 +193,8 @@ function loadStudentDropdown(){
 
 function loadMarksTable(){
     const tbody = document.querySelector('#marks-table tbody');
-    const classMarks = marks[currentClass] || {};
-    const classStudents = students[currentClass] || [];
-
+    const classMarks = marks[currentClass];
+    const classStudents = students[currentClass];
     tbody.innerHTML = Object.keys(classMarks).length === 0 ? 
         '<tr><td colspan="9" style="text-align:center;padding:20px;color:#666;">No marks recorded</td></tr>' :
         classStudents.filter(s => classMarks[s.roll]).map(s => {
@@ -237,10 +221,10 @@ if(addAttendanceForm){
     addAttendanceForm.addEventListener('submit', function(e){
         e.preventDefault();
         const date = document.getElementById('attendance-date').value;
-        (document.querySelectorAll('.attendance-status') || []).forEach(el => {
+        document.querySelectorAll('.attendance-status').forEach(el => {
             const roll = parseInt(el.dataset.roll);
             const status = el.value;
-            const student = (students[currentClass] || []).find(s => s.roll === roll);
+            const student = students[currentClass].find(s => s.roll === roll);
             if(student){
                 attendance[currentClass].push({date, name: student.name, roll, status});
             }
@@ -255,7 +239,7 @@ if(addAttendanceForm){
 function loadAttendanceForm(){
     const container = document.getElementById('attendance-students');
     if(!container) return;
-    const classStudents = students[currentClass] || [];
+    const classStudents = students[currentClass];
     container.innerHTML = classStudents.length === 0 ?
         '<p style="text-align:center;color:#666;padding:20px;">No students yet</p>' :
         classStudents.map(s => `<div class="form-group">
@@ -272,7 +256,7 @@ function loadAttendanceForm(){
 
 function loadAttendanceTable(){
     const tbody = document.querySelector('#attendance-table tbody');
-    const classAttendance = attendance[currentClass] || [];
+    const classAttendance = attendance[currentClass];
     tbody.innerHTML = classAttendance.length === 0 ? 
         '<tr><td colspan="4" style="text-align:center;padding:20px;color:#666;">No attendance records</td></tr>' :
         classAttendance.map(r => `<tr>
@@ -282,3 +266,15 @@ function loadAttendanceTable(){
             <td>${r.status}</td>
         </tr>`).join('');
 }
+
+// ================= MOBILE MENU TOGGLE =================
+document.addEventListener("DOMContentLoaded", () => {
+    const menuBtn = document.getElementById("mobile-menu-btn");
+    const navMenu = document.getElementById("nav-menu");
+
+    if (menuBtn && navMenu) {
+        menuBtn.addEventListener("click", () => {
+            navMenu.classList.toggle("active"); // active ক্লাসটি অন/অফ করবে
+        });
+    }
+});

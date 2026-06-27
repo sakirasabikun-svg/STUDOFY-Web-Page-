@@ -10,7 +10,7 @@ body {
     background-color: #f9f9f9;
     color: #333;
     min-height: 100vh;
-    padding-top: 70; /* navbar জন্য উপরের ফাঁকা বাদ */
+    padding-top: 80px; /* for fixed navbar */
 }
 
 /* ================= NAVBAR ================= */
@@ -18,13 +18,13 @@ nav {
     position: fixed;
     top: 0;
     width: 100%;
-    background: #ffb6c1;
+    background: #ffffff;
     box-shadow: 0 2px 6px rgba(0,0,0,0.1);
     z-index: 1000;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 10px 30px;
+    padding: 12px 50px;
 }
 
 nav .logo {
@@ -34,87 +34,26 @@ nav .logo {
 }
 
 nav .nav-buttons a {
-    margin: 0 10px;
+    margin: 0 8px;
     padding: 8px 16px;
     text-decoration: none;
-    color: #fff;
-    font-weight: 500;
+    color: #333;
+    font-weight: 600;
     border-radius: 6px;
     transition: 0.3s ease;
-    background-color: #f085a5;
+    background-color:#f0afc2;
 }
 
 nav .nav-buttons a:hover,
 nav .nav-buttons a.active {
-    background: #ff4d7a;
+    background:#ff4d7a;
     color: #fff;
-}
-
-/* ================= USER PROFILE BUTTON ================= */
-.user-profile {
-    position: relative;
-    display: inline-block;
-    margin-left: 15px;
-}
-
-.user-profile button#user-btn {
-    background: #ff6b95;
-    color: #fff;
-    padding: 8px 14px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: 500;
-}
-
-.user-dropdown {
-    display: none;
-    position: absolute;
-    top: 45px;
-    right: 0;
-    background: #fff;
-    color: #333;
-    padding: 15px;
-    border-radius: 10px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-    min-width: 200px;
-    z-index: 1001;
-    text-align: center;
-}
-
-.user-dropdown img {
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    border: 2px solid #ff6b95;
-    margin-bottom: 10px;
-}
-
-.user-dropdown p {
-    margin: 5px 0;
-    font-weight: 500;
-}
-
-.user-dropdown button {
-    margin-top: 10px;
-    width: 100%;
-    padding: 8px 12px;
-    border: none;
-    background: #ff6b95;
-    color: #fff;
-    border-radius: 6px;
-    cursor: pointer;
-}
-
-.user-profile.active .user-dropdown {
-    display: block;
 }
 
 /* ================= HERO SECTION ================= */
 .hero {
-    margin: 0;
     text-align: center;
-    padding: 120px 20px 60px; /* উপরের ফাঁকা কমিয়ে ঠিক করা */
+    padding: 100px 20px 60px;
     background: #ffe5f0;
 }
 
@@ -294,7 +233,7 @@ th {
 }
 
 /* ================= CONTACT PAGE ================= */
-/* .contact-section {
+.contact-section {
     padding: 40px 50px;
     text-align: center;
 }
@@ -306,7 +245,7 @@ th {
     padding: 30px;
     border-radius: 12px;
     box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-} */
+}
 
 /* ================= FOOTER ================= */
 .footer {
@@ -332,30 +271,155 @@ th {
     text-decoration: underline;
 }
 
-/* ================= DARK MODE ================= */
-body.dark {
-    background: #1a1a1a;
-    color: #f1f1f1;
+/* ======================== NIGHT MODE CSS ======================== */
+body.dark-mode {
+    background-color: #121212 !important;
+    color: #ffffff !important;
 }
 
-body.dark nav {
-    background: #222;
+body.dark-mode .custom-nav,
+body.dark-mode nav,
+body.dark-mode .footer {
+    background-color: #1e1e1e !important;
+    color: #ffffff !important;
+    box-shadow: 0 2px 6px rgba(255,255,255,0.05) !important;
 }
 
-body.dark .hero {
-    background: #333;
-    color: #fff;
+body.dark-mode nav .nav-buttons a,
+body.dark-mode .custom-nav .nav-buttons a,
+body.dark-mode .footer-links a {
+    color: #ffffff !important;
 }
 
-body.dark .card,
-body.dark form,
-body.dark .user-dropdown {
-    background: #2c2c2c;
-    color: #fff;
+body.dark-mode .about-card,
+body.dark-mode .contact-info,
+body.dark-mode .contact-container form,
+body.dark-mode #login-form,
+body.dark-mode #signup-form {
+    background: #252525 !important;
+    color: #ffffff !important;
+    box-shadow: 0 8px 20px rgba(255,255,255,0.05) !important;
 }
 
-body.dark .btn,
-body.dark .user-dropdown button {
-    background: #ff6b95;
-    color: #fff;
+body.dark-mode input, 
+body.dark-mode textarea {
+    background: #333333 !important;
+    color: #ffffff !important;
+    border: 1px solid #555555 !important;
+}
+
+/* ডার্ক মোডে হিরো সেকশনের ভাইব্রেন্ট কালার ফিক্স */
+body.dark-mode .hero {
+    background: #1e1e1e !important; /* হালকা কালার বদলে ডার্ক গ্রে */
+    color: #ffffff !important;
+}
+
+/* যদি ইনডেক্স পেজের স্ট্যাটিস্টিকস সেকশনেও একই সমস্যা হয় */
+body.dark-mode .statistics {
+    background: #252525 !important; /* অতিরিক্ত চড়া পিঙ্ক বদলে সফট ডার্ক */
+    color: #ffffff !important;
+}
+
+/* ডার্ক মোডে সাব-টেক্সট বা প্যারাগ্রাফের কালার একটু রিডেবল করা */
+body.dark-mode .hero p,
+body.dark-mode .statistics p {
+    color: #e0e0e0 !important;
+}
+
+/* ডার্ক মোডে কার্ডগুলোর ব্যাকগ্রাউন্ড ফিক্স */
+body.dark-mode .card {
+    background: #2a2a2a !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3) !important;
+}
+
+body.dark-mode .card p {
+    color: #ccc !important;
+}
+
+/* ================= DASHBOARD DARK MODE FIXES ================= */
+body.dark-mode {
+    background-color: #121212 !important;
+    color: #ffffff !important;
+}
+
+/* ১. হিরো সেকশন ও কার্ড ব্যাকগ্রাউন্ড ফিক্স */
+body.dark-mode .hero {
+    background: #1e1e1e !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode h2, 
+body.dark-mode h3, 
+body.dark-mode h4, 
+body.dark-mode p {
+    color: #ffffff !important;
+}
+
+/* ২. ক্লাস সিলেক্ট বাটন এবং ড্যাশবোর্ড ট্যাব ফিক্স */
+body.dark-mode .class-btn,
+body.dark-mode .tab {
+    background: #2d2d2d !important;
+    color: #e0e0e0 !important;
+    border: 1px solid #444 !important;
+}
+
+body.dark-mode .class-btn.active,
+body.dark-mode .tab.active {
+    background: #ff6b95 !important; /* একটিভ ট্যাব ও বাটন পিঙ্ক থাকবে */
+    color: #ffffff !important;
+    border-color: #ff6b95 !important;
+}
+
+/* ৩. ক্লাস ম্যানেজমেন্ট ও ফর্মের মূল কন্টেইনার ফিক্স */
+body.dark-mode #class-management,
+body.dark-mode .tab-content {
+    background: #1e1e1e !important;
+    color: #ffffff !important;
+    border-radius: 8px;
+}
+
+/* ৪. ইনপুট ফিল্ড, সিলেক্ট বক্স এবং টেক্সট এরিয়া ফিক্স */
+body.dark-mode input[type="text"],
+body.dark-mode input[type="number"],
+body.dark-mode input[type="date"],
+body.dark-mode select,
+body.dark-mode textarea {
+    background: #2d2d2d !important;
+    color: #ffffff !important;
+    border: 1px solid #555555 !important;
+}
+
+body.dark-mode label {
+    color: #e0e0e0 !important;
+}
+
+/* ৫. টেবিল ডাটা ডার্ক মোড ফিক্স */
+body.dark-mode table {
+    background: #1e1e1e !important;
+    border-color: #444444 !important;
+}
+
+body.dark-mode th {
+    background: #ff6b95 !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode td {
+    background: #252525 !important;
+    color: #ffffff !important;
+    border: 1px solid #444444 !important;
+}
+
+/* ৬. নেভিগেশন বার এবং মোবাইল মেনু ব্যাকগ্রাউন্ড ফিক্স */
+body.dark-mode .custom-nav,
+body.dark-mode nav {
+    background: #1e1e1e !important;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.5) !important;
+}
+
+@media (max-width: 768px) {
+    body.dark-mode .custom-nav .nav-buttons,
+    body.dark-mode nav .nav-buttons {
+        background: #1e1e1e !important;
+    }
 }

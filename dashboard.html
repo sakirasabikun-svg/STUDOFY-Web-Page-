@@ -5,12 +5,132 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - Studofy</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="new.css">
+    
+    <style>
+        .custom-nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: #ffffff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px !important; 
+        }
+
+        /* Day/Night Mode বাটন স্টাইল */
+        #theme-toggle-btn {
+            font-size: 16px;
+            font-weight: 600;
+            background: #ffe5f0;
+            border: 2px solid #ff6b95;
+            color: #ff6b95;
+            padding: 6px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-left: 15px;
+        }
+
+        #theme-toggle-btn:hover {
+            background: #ff6b95;
+            color: #ffffff;
+        }
+
+        #mobile-menu-btn {
+            font-size: 30px;
+            background: none;
+            border: none;
+            color: #ff6b95;
+            cursor: pointer;
+            display: none; 
+        }
+
+        /* ড্যাশবোর্ডের বিশেষ কিছু ডার্ক মোড সিএসএস এখানে অ্যাড করা হলো */
+        body.dark-mode #class-management {
+            background: #1e1e1e !important;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(255, 255, 255, 0.05);
+        }
+
+        body.dark-mode .tab {
+            background: #333333 !important;
+            color: #ffffff !important;
+            border: 1px solid #555 !important;
+        }
+
+        body.dark-mode .tab.active {
+            background: #ff6b95 !important;
+            color: #ffffff !important;
+            border-color: #ff6b95 !important;
+        }
+
+        body.dark-mode table, 
+        body.dark-mode th, 
+        body.dark-mode td {
+            border-color: #444444 !important;
+        }
+
+        body.dark-mode td {
+            background-color: #252525 !important;
+            color: #ffffff !important;
+        }
+
+        body.dark-mode select,
+        body.dark-mode input {
+            background: #333333 !important;
+            color: #ffffff !important;
+            border: 1px solid #555555 !important;
+        }
+
+        /* মোবাইল স্ক্রিনের জন্য ডিজাইন */
+        @media (max-width: 768px) {
+            #mobile-menu-btn {
+                display: block; 
+            }
+
+            .custom-nav .nav-buttons {
+                display: none; 
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #ffffff;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                padding: 15px 0;
+                text-align: center;
+            }
+
+            body.dark-mode .custom-nav .nav-buttons {
+                background: #1e1e1e !important;
+            }
+
+            .custom-nav .nav-buttons.show-menu {
+                display: flex !important;
+            }
+
+            .custom-nav .nav-buttons a {
+                margin: 10px 0 !important;
+                display: block !important;
+            }
+        }
+    </style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav>
-        <div class="logo">Studofy</div>
-        <div class="nav-buttons">
+  <nav class="custom-nav">
+        <div style="display: flex; align-items: center;">
+            <div class="logo" style="font-size: 24px; font-weight: bold; color: #ff6b95;">Studofy</div>
+            <button id="theme-toggle-btn">☀️ Day Mode</button>
+        </div>
+        
+        <button id="mobile-menu-btn">☰</button>
+        
+        <div class="nav-buttons" id="nav-menu">
             <a href="index.html">Home</a>
             <a href="about.html">About Us</a>
             <a href="contact.html">Contact Us</a>
@@ -18,12 +138,10 @@
         </div>
     </nav>
 
-    <!-- Dashboard Section -->
-    <div class="hero" style="padding: 100px 20px 50px;">
-        <h2>Welcome, <span id="username">User</span></h2>
+    <div class="hero" style="padding: 120px 20px 50px;">
+        <h2>Welcome, <span id=\"username\">User</span></h2>
         <p>Select a class to manage:</p>
 
-        <!-- Class Buttons -->
         <div class="class-buttons">
             <button class="class-btn active" onclick="selectClass(1)">Class 1</button>
             <button class="class-btn" onclick="selectClass(2)">Class 2</button>
@@ -32,11 +150,9 @@
             <button class="class-btn" onclick="selectClass(5)">Class 5</button>
         </div>
 
-        <!-- Class Management -->
         <div id="class-management">
             <h3>Class <span id="current-class">1</span> Management</h3>
 
-            <!-- Tabs -->
             <div class="tabs">
                 <button class="tab active" onclick="showTab('add-student')">Add Student</button>
                 <button class="tab" onclick="showTab('view-students')">View Students</button>
@@ -46,7 +162,6 @@
                 <button class="tab" onclick="showTab('view-attendance')">View Attendance</button>
             </div>
 
-            <!-- Add Student -->
             <div id="add-student" class="tab-content active">
                 <h4>Add New Student</h4>
                 <form id="add-student-form">
@@ -62,7 +177,6 @@
                 </form>
             </div>
 
-            <!-- View Students -->
             <div id="view-students" class="tab-content">
                 <h4>Students in Class <span id="view-class">1</span></h4>
                 <table id="students-table">
@@ -73,7 +187,6 @@
                 </table>
             </div>
 
-            <!-- Add Marks -->
             <div id="add-marks" class="tab-content">
                 <h4>Add Marks</h4>
                 <form id="add-marks-form">
@@ -113,7 +226,6 @@
                 </form>
             </div>
 
-            <!-- View Marks -->
             <div id="view-marks" class="tab-content">
                 <h4>Marks for Class <span id="marks-class">1</span></h4>
                 <table id="marks-table">
@@ -124,7 +236,6 @@
                 </table>
             </div>
 
-            <!-- Add Attendance -->
             <div id="add-attendance" class="tab-content">
                 <h4>Add Attendance</h4>
                 <form id="add-attendance-form">
@@ -137,7 +248,6 @@
                 </form>
             </div>
 
-            <!-- View Attendance -->
             <div id="view-attendance" class="tab-content">
                 <h4>Attendance Records</h4>
                 <div class="form-group">
@@ -154,7 +264,6 @@
         <button class="btn" onclick="logout()" style="margin-top: 20px;">Logout</button>
     </div>
 
-    <!-- Footer -->
     <div class="footer">
         <p>© 2023 Studofy - Student Management System</p>
         <p>Manage students, marks, and attendance easily with our comprehensive platform</p>
@@ -169,8 +278,33 @@
         <p style="margin-top: 20px;">Contact: info@studofy.com | Phone: +880 1234-567890</p>
     </div>
 
-    <!-- JS -->
     <script src="main.js"></script>
-    
+    <script>
+        // ১. মোবাইল রেসপন্সিভ মেনু টগল জাভাস্ক্রিপ্ট
+        document.addEventListener("DOMContentLoaded", () => {
+            const menuBtn = document.getElementById("mobile-menu-btn");
+            const navMenu = document.getElementById("nav-menu");
+
+            if (menuBtn && navMenu) {
+                menuBtn.addEventListener("click", () => {
+                    navMenu.classList.toggle("show-menu");
+                });
+            }
+        });
+
+        // ২. Day/Night Mode টগল জাভাস্ক্রিপ্ট কোড
+        const themeBtn = document.getElementById("theme-toggle-btn");
+        if (themeBtn) {
+            themeBtn.addEventListener("click", () => {
+                document.body.classList.toggle("dark-mode");
+                
+                if (document.body.classList.contains("dark-mode")) {
+                    themeBtn.innerHTML = "🌙 Night Mode";
+                } else {
+                    themeBtn.innerHTML = "☀️ Day Mode";
+                }
+            });
+        }
+    </script>
 </body>
 </html>
